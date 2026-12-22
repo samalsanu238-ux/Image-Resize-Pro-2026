@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Image Resize Pro</title>
+
+  <meta name="description"
+    content="Free online image resizer and converter. Resize JPG, PNG and WebP images.">
+
+  <!-- CSS FILE -->
+  <link rel="stylesheet" href="peacock.css">
+
+  <!-- SUPABASE AUTHENTICATION LIBRARY -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <a class="logo" href="#">✦ Image<span>Resize</span>Pro</a>
+
+    <div class="nav-right">
+      <span id="userEmail"></span>
+      <button id="logoutBtn" class="logout-btn hidden">
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SIGNUP AND LOGIN SECTION -->
+    <section id="authSection" class="auth-wrapper">
+
+      <div class="auth-card">
+
+        <div class="brand-icon">✦</div>
+
+        <h1 id="authTitle">
+          Welcome to Image Resize Pro
+        </h1>
+
+        <p id="authDescription">
+          Create your free account to get started.
+        </p>
+
+        <!-- SIGNUP FORM -->
+        <form id="signupForm">
+
+          <label for="signupName">Full Name</label>
+          <input
+            type="text"
+            id="signupName"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required
+          >
+
+          <label for="signupEmail">Email Address</label>
+          <input
+            type="email"
+            id="signupEmail"
+            placeholder="name@example.com"
+            autocomplete="email"
+            required
+          >
+
+          <label for="signupPassword">Password</label>
+          <input
+            type="password"
+            id="signupPassword"
+            placeholder="Minimum 8 characters"
+            minlength="8"
+            autocomplete="new-password"
+            required
+          >
+
+          <button type="submit" class="primary-btn">
+            <span id="signupButtonText">Create Account</span>
+          </button>
+
+        </form>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="hidden">
+
+          <label for="loginEmail">Email Address</label>
+          <input
+            type="email"
+            id="loginEmail"
+            placeholder="Enter your email"
+            autocomplete="email"
+            required
+          >
+
+          <label for="loginPassword">Password</label>
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+
+          <button type="submit" class="primary-btn">
+            <span id="loginButtonText">Login</span>
+          </button>
+
+          <button type="button" id="forgotBtn" class="text-btn">
+            Forgot password?
+          </button>
+
+        </form>
+
+        <!-- SWITCH SIGNUP / LOGIN -->
+        <p class="switch-text">
+          <span id="switchLabel">
+            Already have an account?
+          </span>
+
+          <button type="button" id="switchAuth" class="text-btn">
+            Login
+          </button>
+        </p>
+
+        <!-- ERROR / SUCCESS MESSAGE -->
+        <p id="authMessage" class="message"
+          role="status" aria-live="polite"></p>
+
+      </div>
+
+    </section>
+
+    <!-- AUTHENTICATED DASHBOARD -->
+    <section id="appSection" class="hidden">
+
+      <div class="hero">
+
+        <span class="tag">FREE ONLINE IMAGE TOOL</span>
+
+        <h1>
+          Resize Images <span>Beautifully.</span>
+        </h1>
+
+        <p>
+          Resize, convert and optimize your images in seconds.
+        </p>
+
+      </div>
+
+      <div class="editor">
+
+        <!-- IMAGE UPLOAD -->
+        <div class="upload-area" id="dropArea">
+
+          <div class="upload-icon">↑</div>
+
+          <h2>Upload Your Image</h2>
+
+          <p>
+            Drag and drop your image here or browse files
+          </p>
+
+          <input
+            type="file"
+            id="imageInput"
+            accept="image/jpeg,image/png,image/webp,image/gif"
+          >
+
+          <label for="imageInput" class="browse-btn">
+            Choose Image
+          </label>
+
+          <small>JPG, PNG, WebP and static GIF supported</small>
+
+        </div>
+
+        <!-- IMAGE EDITOR -->
+        <div id="workspace" class="workspace hidden">
+
+          <!-- IMAGE PREVIEW -->
+          <div class="preview-card">
+
+            <h3>Image Preview</h3>
+
+            <img id="preview" alt="Uploaded image preview">
+
+            <p id="imageInfo"></p>
+
+          </div>
+
+          <!-- SETTINGS CARD -->
+          <div class="settings-card">
+
+            <h3>Resize Settings</h3>
+
+            <!-- WIDTH -->
+            <label for="widthInput">Width (px)</label>
+
+            <input
+              type="number"
+              id="widthInput"
+              min="1"
+              max="10000"
+            >
+
+            <!-- HEIGHT -->
+            <label for="heightInput">Height (px)</label>
+
+            <input
+              type="number"
+              id="heightInput"
+              min="1"
+              max="10000"
+            >
+
+            <!-- ASPECT RATIO -->
+            <label class="check-row">
+              <input type="checkbox" id="ratioCheck" checked>
+              Maintain aspect ratio
+            </label>
+
+            <!-- OUTPUT FORMAT -->
+            <label for="formatInput">Output Format</label>
+
+            <select id="formatInput">
+              <option value="image/png">PNG</option>
+              <option value="image/jpeg">JPG</option>
+              <option value="image/webp">WebP</option>
+            </select>
+
+            <!-- IMAGE QUALITY -->
+            <label for="qualityInput">
+              Image Quality:
+              <span id="qualityValue">90%</span>
+            </label>
+
+            <input
+              type="range"
+              id="qualityInput"
+              min="10"
+              max="100"
+              value="90"
+            >
+
+            <!-- TARGET FILE SIZE IN KB -->
+            <label for="targetSizeKB">
+              Target File Size (KB)
+            </label>
+
+            <input
+              type="number"
+              id="targetSizeKB"
+              min="10"
+              max="20000"
+              placeholder="Example: 100"
+            >
+
+            <small>
+              Enter your desired image size in KB.
+            </small>
+
+            <!-- COMPRESS BUTTON -->
+            <button
+              id="compressBtn"
+              class="primary-btn"
+              type="button"
+            >
+              Compress to Target KB
+            </button>
+
+            <p
+              id="compressionMessage"
+              class="message"
+              aria-live="polite">
+            </p>
+
+            <!-- RESIZE BUTTON -->
+            <button
+              id="resizeBtn"
+              class="primary-btn"
+              type="button"
+            >
+              Resize Image
+            </button>
+
+            <!-- DOWNLOAD BUTTON -->
+            <button
+              id="downloadBtn"
+              class="download-btn hidden"
+              type="button"
+            >
+              Download Image
+            </button>
+
+            <!-- RESET BUTTON -->
+            <button
+              id="resetBtn"
+              class="reset-btn"
+              type="button"
+            >
+              Reset
+            </button>
+
+            <p
+              id="toolMessage"
+              class="message"
+              aria-live="polite">
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+      <footer>
+        <p>
+          © 2026 Image Resize Pro.
+          Your images are processed in your browser.
+        </p>
+      </footer>
+
+    </section>
+
+  </main>
+
+  <!-- JAVASCRIPT FILE -->
+  <script src="dolphin.js"></script>
+
+</body>
+</html>
